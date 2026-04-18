@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Enigma</title>
+
+<style>
+  body {
+    background: black;
+    color: white;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+    margin-top: 50px;
+  }
+
+  /* impede seleção */
+  .no-select {
+    user-select: none;
+  }
+
+  span {
+    display: inline-block;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="codigo" class="no-select"></div>
+
+<script>
+const texto = `++++++++++[>++++++++++++>++++++++++++>++++++++++>+++++++++++>+++++++++++>++++++++++>++++++++++>++++++++++++>+++>++++++++++++>++++++++++++>+++++++++++>+++++++++++>+++++++++++>++++++++++++>++++++++++>+++>+++++++++++>+++>++++++++++++>+++++++++++>+++>++++++++++++>++++++++++++>+++++++++++>++++++++++++>++++++++++>++++++++++++>++++++++++++<<<<<<<<<<<<<<<<<<<<<<<<<<<<<-]>++.>+.>++++.>--.>+.>++.>+++.>--.>++.>-----.>++.>---..>++++.>-.>--.>++++..>++.>++++.>++.>++.>.>++.>++.>-..>++++.>.>+++.>--.>-.`;
+
+// função para gerar cor aleatória
+function corAleatoria() {
+  return `hsl(${Math.random() * 360}, 100%, 70%)`;
+}
+
+const container = document.getElementById("codigo");
+
+// cria cada caractere como um span com cor diferente
+for (let char of texto) {
+  const span = document.createElement("span");
+  span.textContent = char;
+  span.style.color = corAleatoria();
+  container.appendChild(span);
+}
+</script>
+
+</body>
+</html>
